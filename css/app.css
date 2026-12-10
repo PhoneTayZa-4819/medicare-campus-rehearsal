@@ -89,6 +89,14 @@ html[lang="th"] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 .seg__btn { height: 40px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); font-weight: 500; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .seg__btn:hover { color: var(--ink); }
 .seg__btn[aria-selected="true"] { background: var(--p-surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
+/* the staff queue filters: the same segmented track as .seg, sized to their words */
+.filter { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--p-ink) 6%, var(--p-surface)); }
+.filter__btn { height: 32px; padding: 0 var(--s-3); border: 0; border-radius: calc(var(--r-sm) - 2px); background: transparent; color: var(--muted);
+  font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+.filter__btn:hover { color: var(--ink); }
+.filter__btn[aria-pressed="true"] { background: var(--p-surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
+.filter__btn:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+@media (pointer: coarse) { .filter__btn { height: 40px; } }
 
 /* ---------------------------------------------------------------- app forms (the kit's fields, our own submit) */
 .app-form { display: grid; gap: var(--s-5); align-content: start; }
@@ -108,8 +116,8 @@ html[lang="th"] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 .fs > legend + * { clear: both; }
 .fs__legend { font: 500 var(--t-body)/1.4 var(--font-text); }
 .fs__label { font: 500 var(--t-small)/1.4 var(--font-text); }
-.fs--row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
-@media (max-width: 639px) { .fs--row { grid-template-columns: minmax(0, 1fr); } }
+/* two fields side by side only while each still fits its longest choice ("Choose a building") */
+.fs--row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--s-4); }
 
 /* radio and checkbox tiles: the native input stays (keyboard, screen readers), drawn over by its label */
 .opt, .urg, .flag { position: relative; cursor: pointer; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--p-surface);
@@ -120,7 +128,7 @@ html[lang="th"] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 .opt { display: flex; align-items: center; min-height: 44px; padding: var(--s-2) var(--s-4); font-size: var(--t-small); font-weight: 500; }
 .opt:has(input:checked) { border-color: var(--action); background: var(--ok-tint); box-shadow: inset 0 0 0 1px var(--action); }
 .choice { display: grid; gap: var(--s-2); }
-.choice--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.choice--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
 .choice--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .choice--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
 @media (max-width: 639px) { .choice--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .choice--3 { grid-template-columns: minmax(0, 1fr); } }
@@ -360,7 +368,7 @@ main#app { min-height: 100svh; padding-top: calc(var(--nav) + var(--s-7)); displ
 .tbl tr.is-urgent td:first-child { box-shadow: inset 3px 0 0 var(--urgent); padding-left: var(--s-3); }
 .tbl tr.is-flash td { animation: row-flash 1.4s var(--ease) 3; }
 @keyframes row-flash { 0%, 100% { background: #fff7f7; } 40% { background: #fecaca; } }
-.allergy { display: inline-block; margin-top: 2px; color: var(--urgent-ink); font-weight: 500; font-size: var(--t-label); }
+.allergy, .tbl .cell-main .allergy { display: block; margin-top: 2px; color: var(--urgent-ink); font-weight: 500; font-size: var(--t-label); }
 .status-select { height: 36px; padding: 0 32px 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background-color: var(--p-surface); color: var(--ink);
   font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23656c7b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -374,15 +382,17 @@ main#app { min-height: 100svh; padding-top: calc(var(--nav) + var(--s-7)); displ
   .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
   .tbl tr { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
   .tbl tr:last-child { border-bottom: 0; }
-  .tbl td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-1) 0; border: 0; }
-  .tbl td::before { content: attr(data-label); color: var(--muted); font-size: var(--t-label); padding-top: 2px; }
-  .tbl td.cell-actions { text-align: left; display: flex; gap: var(--s-2); padding-top: var(--s-2); }
+  /* the label sits in a fixed left gutter; the value keeps its own flow (a <br>, a second line, a badge at its own width) */
+  .tbl td { position: relative; padding: var(--s-1) 0 var(--s-1) calc(96px + var(--s-3)); border: 0; min-height: 28px; }
+  .tbl :is(th, td):first-child { padding-left: calc(96px + var(--s-3)); }
+  .tbl td::before { content: attr(data-label); position: absolute; left: 0; top: var(--s-1); width: 96px; color: var(--muted); font-size: var(--t-label); padding-top: 2px; }
+  .tbl td.cell-actions { text-align: left; display: flex; gap: var(--s-2); padding: var(--s-2) 0 0; }
   .tbl td.cell-actions::before { content: none; }
   .tbl td.cell-actions .btn { flex: 1; height: 44px; }
   .tbl td.cell-actions .btn + .btn { margin-left: 0; }
   .tbl tr.is-urgent { box-shadow: inset 3px 0 0 var(--urgent); padding-left: var(--s-3); background: #fff7f7; }
   .tbl tr.is-urgent td { background: none; box-shadow: none; }
-  .tbl tr.is-urgent td:first-child { padding-left: 0; }
+  .tbl tr.is-urgent td:first-child { padding-left: calc(96px + var(--s-3)); }
   .status-select { width: 100%; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .tbl tr.is-flash td, .toast, .modal[open] { animation: none; } }
