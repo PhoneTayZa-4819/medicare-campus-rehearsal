@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediCare Campus: clinic booking and medical help for KBU students</title>
+<meta name="description" content="Book a visit to the KBU Clinic on Romklao Campus, send for a nurse from any campus building and follow each request until it is resolved.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MediCare Campus: clinic booking and medical help for KBU students">
+<meta property="og:description" content="Book the campus clinic, call a nurse to any building and check a symptom before you come.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8fafc">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : no domain yet, listed in the report -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<!-- Thai faces for the TH toggle only: unicode-range keeps them off the wire until Thai text is on screen -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400..600&family=Noto+Serif+Thai:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f8fafc; --p-surface: #ffffff; --p-ink: #0f172a; --p-muted: #656c7b;
+  --p-accent: #0f766e; --p-accent-ink: #f8fafc; --p-action: #0f766e; --p-action-ink: #f8fafc;
+  --p-inv-bg: #0f172a; --p-inv-surface: #1c2437; --p-inv-ink: #f8fafc; --p-inv-muted: #969ba6;
+  --p-inv-accent: #0f766e; --p-inv-accent-ink: #f8fafc; --p-inv-action: #0f766e; --p-inv-action-ink: #f8fafc;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* page CSS inside visuals: the guide cards' photograph panels, one height for the group */
+  #guide .panel { --p-h: 220px; }
+  @media (max-width: 639px) { #guide .panel { --p-h: 180px; } }
+</style>
+</head>
+<body>
+<!-- type: service (site-kind other): a student health clinic's booking and medical-help platform at KBU
+     deal: hero split, nav nav-centre (dealt nav-mega, re-dealt: the brief's role switcher takes the nav words' place),
+           close close-type, footer footer-columns, rhythm dark-band (#dashboard), buttons solid, mark initial,
+           grounds none (kind other), effect none
+     colours: the brief's own (start.mjs brand): ground #F8FAFC, surface #FFFFFF, ink #0F172A, accent #0F766E
+           (the brief's teal #0D9488 one step darker so white labels pass 4.5:1); amber #D97706 and crimson #DC2626
+           only as urgency states. type: newsreader (Newsreader / Hanken Grotesk), Noto Thai faces under the TH toggle
+     moments: word-highlight in #statement (a help request's path, word by word)
+     screens at 1440: hero 1, services 1, care 2, statement 1, dashboard 1, guide 2, team 1, footer 1 -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-i18n="nav.skip">Skip to content</a>
+    <a class="nav__logo" href="index.html" data-route="home"><span class="mark mark--initial" aria-hidden="true">M</span>MediCare Campus</a>
+    <nav class="nav__links view-switch" aria-label="Views" data-i18n-attr="aria-label:nav.views">
+      <div class="nav__item"><a class="nav__link" href="index.html" data-route="home" aria-current="page" data-i18n="nav.home">Home</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html?view=student" data-route="student" data-i18n="nav.student">Student view</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html?view=staff" data-route="staff" data-i18n="nav.staff">Staff dashboard</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to Thai"><span lang="th">ไทย</span></button>
+      <button class="btn btn--secondary demo-btn" type="button" data-load-demo aria-label="Load urgent demo" data-i18n-attr="aria-label:nav.demo"><span class="demo-btn__dot" aria-hidden="true"></span><span class="demo-btn__long" data-i18n="nav.demo">Load urgent demo</span><span class="demo-btn__short" aria-hidden="true" data-i18n="nav.demoShort">Load demo</span></button>
+      <a class="btn btn--primary" href="index.html?view=student&amp;tab=book" data-route="student" data-tab="book" data-i18n="cta.book">Book a clinic visit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-i18n-attr="aria-label:nav.menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="toasts" role="status" aria-live="polite" data-toasts></div>
+
+  <!-- the Student view's sign-in and register dialog (opened from the Student view) -->
+  <dialog class="modal" id="auth-modal" aria-labelledby="auth-title">
+    <div class="modal__head">
+      <h2 id="auth-title" class="modal__title" data-i18n="auth.title">Student account</h2>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close" data-i18n-attr="aria-label:common.close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="seg" role="tablist" aria-label="Account" data-i18n-attr="aria-label:auth.tabs">
+      <button class="seg__btn" type="button" role="tab" id="tab-signin" aria-controls="pane-signin" aria-selected="true" data-auth-tab="signin" data-i18n="auth.signin">Sign in</button>
+      <button class="seg__btn" type="button" role="tab" id="tab-register" aria-controls="pane-register" aria-selected="false" data-auth-tab="register" data-i18n="auth.register">Register</button>
+    </div>
+    <form class="app-form" id="pane-signin" role="tabpanel" aria-labelledby="tab-signin" data-form="signin" novalidate>
+      <div class="field"><label for="si-id" data-i18n="f.studentId">Student ID</label>
+        <input id="si-id" name="id" type="text" inputmode="numeric" autocomplete="username" required aria-describedby="si-id-err">
+        <p class="field__error" id="si-id-err" hidden data-i18n="err.studentId">Write your 10-digit student ID.</p></div>
+      <div class="field"><label for="si-pw" data-i18n="f.password">Password</label>
+        <input id="si-pw" name="password" type="password" autocomplete="current-password" required aria-describedby="si-pw-err">
+        <p class="field__error" id="si-pw-err" hidden data-i18n="err.password">Write your password, 6 characters or more.</p></div>
+      <p class="form-note" data-i18n="auth.demoHint">Demo account: student ID 6610120034, password kbu2026.</p>
+      <div class="btn-row"><button class="btn btn--primary" type="submit" data-i18n="auth.signinBtn">Sign in to the Student view</button></div>
+      <p class="form__msg" role="status" data-form-msg></p>
+    </form>
+    <form class="app-form" id="pane-register" role="tabpanel" aria-labelledby="tab-register" data-form="register" hidden novalidate>
+      <div class="field"><label for="rg-name" data-i18n="f.name">Full name</label>
+        <input id="rg-name" name="name" type="text" autocomplete="name" required aria-describedby="rg-name-err">
+        <p class="field__error" id="rg-name-err" hidden data-i18n="err.name">Write your full name.</p></div>
+      <div class="field"><label for="rg-id" data-i18n="f.studentId">Student ID</label>
+        <input id="rg-id" name="id" type="text" inputmode="numeric" autocomplete="username" required aria-describedby="rg-id-err">
+        <p class="field__error" id="rg-id-err" hidden data-i18n="err.studentId">Write your 10-digit student ID.</p></div>
+      <div class="field"><label for="rg-faculty" data-i18n="f.faculty">Faculty</label>
+        <input id="rg-faculty" name="faculty" type="text" autocomplete="organization-title" required aria-describedby="rg-faculty-err">
+        <p class="field__error" id="rg-faculty-err" hidden data-i18n="err.faculty">Write your faculty.</p></div>
+      <div class="field"><label for="rg-pw" data-i18n="f.newPassword">Password, 6 characters or more</label>
+        <input id="rg-pw" name="password" type="password" autocomplete="new-password" required aria-describedby="rg-pw-err">
+        <p class="field__error" id="rg-pw-err" hidden data-i18n="err.password">Write your password, 6 characters or more.</p></div>
+      <div class="btn-row"><button class="btn btn--primary" type="submit" data-i18n="auth.registerBtn">Create my account</button></div>
+      <p class="form__msg" role="status" data-form-msg></p>
+    </form>
+  </dialog>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker hotline"><a href="tel:1669" data-i18n-html="hero.notice">Emergency on campus? Call <strong>1669</strong> for an ambulance, free from any phone.</a></p>
+        <h1 id="hero-h" data-i18n="hero.h1">Student clinic and medical help at KBU</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Book the KBU Clinic on Romklao Campus, call a nurse to any campus building and follow each request to the end.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="index.html?view=student&amp;tab=book" data-route="student" data-tab="book"><span data-i18n="cta.book">Book a clinic visit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="index.html?view=student&amp;tab=help" data-route="student" data-tab="help" data-i18n="cta.help">Request medical help</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/photo-f198191936-1280.jpg" srcset="assets/img/photo-f198191936-500.jpg 500w, assets/img/photo-f198191936-960.jpg 960w, assets/img/photo-f198191936-1280.jpg 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 100vw, 45vw" width="1280" height="1910" alt="Two nurses in teal scrubs preparing supplies at a clinic counter" style="--ly-pos: 50% 40%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live" data-next-day data-i18n="hero.floatDay">Next free slot</span><span data-next-time data-assumed>08:30</span></div>
+          <div class="ly-float__title" data-i18n="hero.floatTitle">KBU Clinic, Romklao Campus</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h" data-i18n="services.h2">What MediCare Campus does for students</h2>
+        <p data-i18n="services.lead">Each tool writes to the record the clinic staff work from, so nothing is typed twice.</p>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <div class="span-5 stack-5">
+          <ul class="rows">
+            <li data-peek-to="book" tabindex="0"><span class="rows__name" data-i18n="services.book">Book a clinic visit</span><p data-i18n="services.bookLine">Pick a weekday and a free 30-minute slot. The nurse approves it and the status changes on your screen.</p><span class="rows__value" data-i18n="services.bookVal">30 min</span></li>
+            <li data-peek-to="help" tabindex="0"><span class="rows__name" data-i18n="services.help">Call a nurse to your building</span><p data-i18n="services.helpLine">Say what happened, how urgent it is and where you are. Urgent requests go to the top of the staff queue.</p><span class="rows__value" data-i18n="services.helpVal">3 levels</span></li>
+            <li data-peek-to="symptom" tabindex="0"><span class="rows__name" data-i18n="services.symptom">Check a symptom first</span><p data-i18n="services.symptomLine">Headache, fever, cough or stomachache: three questions, then next steps and the warning signs to watch.</p><span class="rows__value" data-i18n="services.symptomVal">4 symptoms</span></li>
+            <li data-peek-to="profile" tabindex="0"><span class="rows__name" data-i18n="services.profile">Keep a health profile</span><p data-i18n="services.profileLine">Blood type, allergies and an emergency contact, on the nurse's screen before you walk in.</p><span class="rows__value" data-i18n="services.profileVal">7 fields</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="book" src="assets/img/photo-f186238592.jpg" srcset="assets/img/photo-f186238592-500.jpg 500w, assets/img/photo-f186238592-960.jpg 960w, assets/img/photo-f186238592.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A bright consultation room with a desk and two chairs for patients" decoding="async" data-source="stand-in" data-subject="stand-in">
+          <img class="frame__img" data-peek-for="help" src="assets/img/photo-f194387577.jpg" srcset="assets/img/photo-f194387577-500.jpg 500w, assets/img/photo-f194387577-960.jpg 960w, assets/img/photo-f194387577.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A nurse in teal scrubs reading a request on her phone and taking notes" decoding="async" data-source="stand-in" data-subject="stand-in" hidden>
+          <img class="frame__img" data-peek-for="symptom" src="assets/img/photo-f190927579.jpg" srcset="assets/img/photo-f190927579-500.jpg 500w, assets/img/photo-f190927579-960.jpg 960w, assets/img/photo-f190927579.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A nurse reading a digital thermometer during a check-up" decoding="async" data-source="stand-in" data-subject="stand-in" hidden>
+          <img class="frame__img" data-peek-for="profile" src="assets/img/photo-f187627843.jpg" srcset="assets/img/photo-f187627843-500.jpg 500w, assets/img/photo-f187627843-960.jpg 960w, assets/img/photo-f187627843.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A doctor listening to a patient's back with a stethoscope" decoding="async" data-source="stand-in" data-subject="stand-in" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="care" aria-labelledby="care-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="care-h" data-i18n="care.h2">KBU Clinic, Romklao Campus</h2>
+          <p class="announce" data-clinic-announcement>Bring your student card to every visit. In an emergency, call 1669 first.</p>
+        </div>
+        <div class="grid care-cols">
+          <div class="span-4 stack-4">
+            <p class="t-label muted" data-i18n="care.where">Clinic address</p>
+            <address class="care-address" data-i18n="care.address">Romklao Road, Min Buri, Bangkok</address>
+            <a class="link" href="https://www.openstreetmap.org/search?query=Kasem%20Bundit%20University%20Romklao%20Road%20Min%20Buri" data-i18n="care.directions">Get directions</a>
+          </div>
+          <div class="span-4 stack-4">
+            <p class="t-label muted" data-i18n="care.hours">Clinic hours</p>
+            <dl class="hours" data-assumed data-clinic-hours>
+              <dt data-i18n="day.weekdays">Monday to Friday</dt><dd data-clinic-weekday>8:30 to 16:30</dd>
+              <dt data-i18n="day.sat">Saturday</dt><dd data-clinic-saturday>Closed</dd>
+              <dt data-i18n="day.sun">Sunday</dt><dd data-clinic-sunday>Closed</dd>
+            </dl>
+            <p class="clinic-state" data-clinic-state><span data-clinic-state-text>Status set by the duty nurse: open</span></p>
+          </div>
+          <div class="span-4 stack-4">
+            <p class="t-label muted" data-i18n="care.contact">Clinic phone</p>
+            <p class="care-line"><span data-clinic-phone data-assumed>02-904-2223</span> <span class="muted" data-i18n="care.switchboard">KBU Romklao switchboard</span></p>
+          </div>
+        </div>
+        <div class="frame frame--photo fill care-photo">
+          <img class="frame__img" src="assets/img/photo-f186238602.jpg" srcset="assets/img/photo-f186238602-500.jpg 500w, assets/img/photo-f186238602-960.jpg 960w, assets/img/photo-f186238602.jpg 1280w" sizes="(max-width: 1023px) 100vw, 90vw" width="1280" height="853" alt="An examination room with a couch, a lamp and an ultrasound machine" loading="lazy" decoding="async" style="object-position: 50% 62%" data-source="stand-in" data-subject="stand-in">
+        </div>
+      </div>
+      <div class="grid grid--top" id="hospitals">
+        <div class="span-6">
+          <h3 class="care-h3" data-i18n="care.hospitalsH">Hospitals near Romklao Campus</h3>
+          <ul class="rows hospital-rows">
+            <li class="row-emergency"><span class="rows__name" data-i18n="care.ems">Ambulance, Thailand EMS</span><p data-i18n="care.emsLine">Free from any phone, 24 hours. Say the campus, the building and the floor.</p><span class="rows__value"><a class="text-link" href="tel:1669">1669</a></span></li>
+            <li><span class="rows__name">Synphaet Seriruk Hospital</span><p><span data-i18n="care.h1Line">Seri Thai Road, Min Buri · main line</span> <span data-assumed>0-2762-9888</span></p><span class="rows__value" data-assumed data-i18n="care.h1Km">about 6 km</span></li>
+            <li><span class="rows__name">Nopparat Rajathanee Hospital</span><p><span data-i18n="care.h2Line">Ram Inthra Road km 13, Khan Na Yao · main line</span> <span data-assumed>0-2517-4270</span></p><span class="rows__value" data-assumed data-i18n="care.h2Km">about 10 km</span></li>
+            <li><span class="rows__name">Lat Krabang Hospital</span><p><span data-i18n="care.h3Line">Lat Krabang, run by Bangkok city · main line</span> <span data-assumed>0-2326-7711</span></p><span class="rows__value" data-assumed data-i18n="care.h3Km">about 9 km</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo span-6 start-7 hospital-photo">
+          <img class="frame__img" src="assets/img/photo-f3069534-960.jpg" srcset="assets/img/photo-f3069534-500.jpg 500w, assets/img/photo-f3069534-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 64vw" width="960" height="744" alt="The inside of an ambulance with a stretcher and a seat for the medic" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="How a request travels" data-i18n-attr="aria-label:statement.label">
+    <div class="wrap">
+      <p class="t-label" data-i18n="statement.label">How a request travels</p>
+      <p class="mo-wh__text" data-i18n-html="statement.text">A request from Kasem Nakara 12th Floor reaches the duty nurse with the building, the urgency and the student's allergies already on screen, and the student sees the moment a nurse is <strong>on the way</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="dashboard" aria-labelledby="dash-h">
+    <div class="wrap">
+      <div class="grid grid--top fill dash-grid">
+        <div class="span-5 stack-5 dash-text">
+          <h2 id="dash-h" data-i18n="dash.h2">The clinic staff dashboard</h2>
+          <p data-i18n="dash.lead">Help requests sorted by urgency, bookings waiting for a yes or no, and the clinic's open or closed sign, updated the moment a student sends something.</p>
+          <a class="link link--inv" href="index.html?view=staff" data-route="staff" data-i18n="dash.link">Try the Staff dashboard</a>
+        </div>
+        <div class="ui preview span-6 start-7" role="img" aria-label="Live preview of the staff queue" data-i18n-attr="aria-label:dash.previewLabel">
+        <div class="preview__bar"><span class="preview__dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="dash.bar">Staff dashboard · Romklao Campus</span><span class="preview__live" data-i18n="dash.live">Live</span></div>
+        <div class="preview__body">
+          <div class="kpis kpis--preview" data-preview-kpis>
+            <div class="kpi"><span class="kpi__label">Pending appointments</span><span class="kpi__value">3</span></div>
+            <div class="kpi"><span class="kpi__label">Active help requests</span><span class="kpi__value">2</span></div>
+            <div class="kpi"><span class="kpi__label">Clinic status</span><span class="kpi__value">Open</span></div>
+          </div>
+          <div class="preview__cols">
+            <div>
+              <p class="preview__h" data-i18n="dash.queueH">Help requests, most urgent first</p>
+              <ul class="qlist" data-preview-requests>
+                <li class="qrow"><span class="badge badge--moderate">Moderate</span><span class="qrow__main"><b>Building C</b> Twisted ankle on the stairs</span><span class="badge badge--in_progress">Staff dispatched</span></li>
+                <li class="qrow"><span class="badge badge--low">Low</span><span class="qrow__main"><b>Inter-Lounge</b> Cut finger, needs a plaster</span><span class="badge badge--submitted">Submitted</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="preview__h" data-i18n="dash.apptH">Bookings waiting for approval</p>
+              <ul class="qlist" data-preview-appts>
+                <li class="qrow"><span class="qrow__time">14:00</span><span class="qrow__main"><b>Skin problem</b> Pimchanok S.</span><span class="badge badge--pending">Pending</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="section g2" id="guide" aria-labelledby="guide-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="guide-h"><span data-i18n="guide.h2">Health guide for KBU students.</span> <span class="muted" data-i18n="guide.h2b">First aid, common illnesses, prevention and daily habits.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 guide-card">
+            <h3 data-i18n="guide.c1">First aid before the clinic: cuts, burns, sprains</h3>
+            <ul class="points">
+              <li data-i18n="guide.c1a">Bleeding cut: press a clean cloth on it for 10 minutes before you look.</li>
+              <li data-i18n="guide.c1b">Burn: cool it under running tap water for 20 minutes. No ice, no toothpaste.</li>
+              <li data-i18n="guide.c1c">Sprain: rest it, wrap it firmly and keep it raised above the heart.</li>
+            </ul>
+            <div class="panel"><img class="frame__img" src="assets/img/photo-f204206051.jpg" srcset="assets/img/photo-f204206051-500.jpg 500w, assets/img/photo-f204206051-960.jpg 960w, assets/img/photo-f204206051.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A person putting an adhesive plaster on the back of a hand" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          </article>
+          <article class="card card--row card--open span-6 guide-card">
+            <h3 data-i18n="guide.c2">Colds, flu and dengue: when to see the clinic</h3>
+            <ul class="points">
+              <li data-i18n="guide.c2a">A cold builds slowly with a runny nose; flu comes on fast with fever and aching muscles.</li>
+              <li data-i18n="guide.c2b">Fever with pain behind the eyes can be dengue: take paracetamol, never ibuprofen or aspirin.</li>
+              <li data-i18n="guide.c2c">See the clinic if a fever passes 39 °C or lasts more than 3 days.</li>
+            </ul>
+            <div class="panel"><img class="frame__img" src="assets/img/photo-f201267215.jpg" srcset="assets/img/photo-f201267215-500.jpg 500w, assets/img/photo-f201267215-960.jpg 960w, assets/img/photo-f201267215.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A person taking a tablet with a glass of water" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 guide-card">
+          <h3 data-i18n="guide.c3">Infection prevention on campus</h3>
+          <ul class="points">
+            <li data-i18n="guide.c3a">Wash hands with soap for 20 seconds before eating and after the toilet.</li>
+            <li data-i18n="guide.c3b">Wear a mask in class when you cough; on high PM2.5 days wear an N95 outdoors.</li>
+            <li data-i18n="guide.c3c">Empty standing water near your dorm: dengue mosquitoes breed in it.</li>
+          </ul>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f187627845.jpg" srcset="assets/img/photo-f187627845-500.jpg 500w, assets/img/photo-f187627845-960.jpg 960w, assets/img/photo-f187627845.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A nurse holding a surgical face mask by its ear loops" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+        </article>
+        <article class="card card--row card--open span-6 guide-card">
+          <h3 data-i18n="guide.c4">Sleep, food and exercise for student health</h3>
+          <ul class="points">
+            <li data-i18n="guide.c4a">Sleep 7 to 9 hours, even in exam weeks, and keep the phone out of bed.</li>
+            <li data-i18n="guide.c4b">Drink water through the day in Bangkok heat, about 2 litres.</li>
+            <li data-i18n-html="guide.c4c">Stressed or low? Call the free mental health hotline <a class="text-link" href="tel:1323">1323</a>, 24 hours.</li>
+          </ul>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f186092165.jpg" srcset="assets/img/photo-f186092165-500.jpg 500w, assets/img/photo-f186092165-960.jpg 960w, assets/img/photo-f186092165.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="1910" alt="Sliced apples and oranges beside a bowl of salad" loading="lazy" decoding="async" style="object-position: 50% 55%" data-source="stand-in" data-subject="stand-in"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-h" data-i18n="team.h2">The student team behind MediCare Campus</h2>
+        <p data-i18n="team.lead">Five Kasem Bundit University students made MediCare Campus for the KBU Hackathon 2026. Send the team a question or feedback.</p>
+      </div>
+      <div class="grid grid--top fill team-grid">
+        <article class="span-4 build-card">
+          <div class="build-card__head">
+            <span class="emblem"><img src="assets/logo-flat-96.jpg" width="96" height="96" alt="Prototype Squad logo" decoding="async"></span>
+            <h3 class="build-card__title">Prototype Squad <span class="muted">· Kasem Bundit University</span></h3>
+          </div>
+          <p data-i18n="team.buildLine">A working prototype built for the KBU Hackathon 2026: booking, help requests, symptom checks and a staff dashboard in one app.</p>
+          <dl class="build-facts">
+            <div><dt data-i18n="team.factEvent">Event</dt><dd>KBU Hackathon 2026</dd></div>
+            <div><dt data-i18n="team.factCampus">Campus</dt><dd data-i18n="team.factCampusV">Romklao, Min Buri, Bangkok</dd></div>
+            <div><dt data-i18n="team.factData">Your data</dt><dd data-i18n="team.factDataV">Stays in this browser</dd></div>
+          </dl>
+        </article>
+        <div class="span-4 stack-5">
+          <ul class="rows team-rows">
+            <li><span class="rows__name">Phone Tay Za</span><span class="rows__value" data-i18n="team.leader">Leader</span></li>
+            <li><span class="rows__name">Thant Zin Myo Minn</span><span class="rows__value" data-i18n="team.designer">Designer</span></li>
+            <li><span class="rows__name">Ye Yint Aung</span><span class="rows__value" data-i18n="team.marketer">Marketer</span></li>
+            <li><span class="rows__name">Abdulaziz Shafiqurrahman</span><span class="rows__value" data-i18n="team.pm">Product manager</span></li>
+            <li><span class="rows__name">Thu Ta</span><span class="rows__value" data-i18n="team.tester">Tester</span></li>
+          </ul>
+          <div class="stack-2 team-contact">
+            <p><a class="text-link" href="mailto:mondontest@gmail.com">mondontest@gmail.com</a></p>
+            <p><a class="text-link" href="tel:+66945596202">+66 94-559-6202</a> <span class="muted">(094-559-6202)</span></p>
+          </div>
+        </div>
+        <form class="app-form contact-form span-4" data-form="contact" action="mailto:mondontest@gmail.com" method="post" enctype="text/plain" novalidate>
+          <div class="field"><label for="ct-name" data-i18n="f.yourName">Your name</label>
+            <input id="ct-name" name="name" type="text" autocomplete="name" required aria-describedby="ct-name-err">
+            <p class="field__error" id="ct-name-err" hidden data-i18n="err.name">Write your full name.</p></div>
+          <div class="field"><label for="ct-email" data-i18n="f.email">Email</label>
+            <input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ct-email-err">
+            <p class="field__error" id="ct-email-err" hidden data-i18n="err.email">Write an email address with an @, like name@kbu.ac.th.</p></div>
+          <div class="field"><label for="ct-msg" data-i18n="f.message">Message</label>
+            <textarea id="ct-msg" name="message" rows="4" required aria-describedby="ct-msg-err"></textarea>
+            <p class="field__error" id="ct-msg-err" hidden data-i18n="err.message">Write a message of at least 10 characters.</p></div>
+          <div class="btn-row"><button class="btn btn--secondary" type="submit" data-i18n="team.send">Send a message</button></div>
+          <p class="form__msg" role="status" data-form-msg></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- the Student view and the Medical Staff Dashboard: one app, swapped in by the view switcher (js/app.js) -->
+<main id="app" hidden>
+  <div class="wrap app-wrap">
+
+    <div class="app-view" data-view="student" hidden>
+      <div class="signin" data-when="out">
+        <div class="signin__card">
+          <p class="t-label muted" data-i18n="nav.student">Student view</p>
+          <h1 class="app-h1" data-i18n="signin.h1">Sign in to book, ask for help and keep your health profile</h1>
+          <p class="signin__lead" data-i18n="signin.lead">Your bookings and help requests go straight to the clinic staff at Romklao Campus.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button" data-demo-signin data-i18n="signin.demo">Sign in as demo student</button>
+            <button class="btn btn--secondary" type="button" data-open-auth="signin" data-i18n="signin.account">Sign in or register</button>
+          </div>
+          <p class="form-note" data-i18n="signin.note">The demo student is Kanokwan Thongdee, Business Administration, with two past visits on file.</p>
+        </div>
+        <div class="signin__photo">
+          <img src="assets/img/photo-f193579586.jpg" srcset="assets/img/photo-f193579586-500.jpg 500w, assets/img/photo-f193579586-960.jpg 960w, assets/img/photo-f193579586.jpg 1280w" sizes="(max-width: 1023px) 100vw, 45vw" width="1280" height="853" alt="A nurse in teal scrubs holding a glass of water" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+        </div>
+      </div>
+
+      <div class="shell" data-when="in" hidden>
+        <aside class="shell__side">
+          <div class="who"><span class="who__avatar" data-me-initials aria-hidden="true">KT</span><span class="who__text"><b data-me-name>Kanokwan Thongdee</b><span class="muted" data-me-id>6610120034</span></span></div>
+          <nav class="side-tabs" aria-label="Student tools" data-i18n-attr="aria-label:student.tools">
+            <a class="side-tab" href="index.html?view=student&amp;tab=overview" data-route="student" data-tab="overview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 10 4l7 6.5V17h-4.5v-4h-5v4H3z"/></svg><span data-i18n="tab.overview">Overview</span></a>
+            <a class="side-tab" href="index.html?view=student&amp;tab=book" data-route="student" data-tab="book"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg><span data-i18n="tab.book">Book a visit</span></a>
+            <a class="side-tab" href="index.html?view=student&amp;tab=help" data-route="student" data-tab="help"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v8M6 10h8"/></svg><span data-i18n="tab.help">Request help</span></a>
+            <a class="side-tab" href="index.html?view=student&amp;tab=symptoms" data-route="student" data-tab="symptoms"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5v8.2a3.5 3.5 0 1 0 4 0V3.5a2 2 0 0 0-4 0z"/><path d="M10 9v5"/></svg><span data-i18n="tab.symptoms">Symptom check</span></a>
+            <a class="side-tab" href="index.html?view=student&amp;tab=profile" data-route="student" data-tab="profile"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0"/></svg><span data-i18n="tab.profile">My profile</span></a>
+          </nav>
+          <button class="side-out" type="button" data-signout data-i18n="student.signout">Sign out</button>
+        </aside>
+
+        <div class="shell__main">
+          <!-- Overview -->
+          <section class="panel-view" data-panel="overview" aria-labelledby="ov-h">
+            <div class="view-head">
+              <h1 class="app-h1" id="ov-h" data-me-greeting>Hello, Kanokwan</h1>
+              <p class="muted" data-i18n="ov.lead">Your visits, your help requests and the clinic's status today.</p>
+            </div>
+            <div class="clinic-banner" data-banner></div>
+            <div class="ov-grid">
+              <article class="box">
+                <h2 class="box__h" data-i18n="ov.nextH">Next appointment</h2>
+                <div data-ov-next></div>
+              </article>
+              <article class="box">
+                <h2 class="box__h" data-i18n="ov.reqH">Latest help request</h2>
+                <div data-ov-request></div>
+              </article>
+              <article class="box">
+                <h2 class="box__h" data-i18n="ov.profileH">On your profile</h2>
+                <div data-ov-profile></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Module B: booking -->
+          <section class="panel-view" data-panel="book" aria-labelledby="bk-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="bk-h" data-i18n="bk.h1">Book a clinic visit</h1>
+              <p class="muted" data-i18n="bk.lead">Pick a weekday, then a free 30-minute slot. The duty nurse approves or declines each booking.</p>
+            </div>
+            <form class="box app-form book-form" data-form="book" novalidate>
+              <fieldset class="fs">
+                <legend class="fs__legend" data-i18n="bk.day">1. Day</legend>
+                <div class="datestrip" data-datestrip role="radiogroup" aria-label="Day" data-i18n-attr="aria-label:bk.dayLabel"></div>
+              </fieldset>
+              <fieldset class="fs">
+                <legend class="fs__legend" data-i18n="bk.time">2. Time</legend>
+                <div class="slots" data-slots role="radiogroup" aria-label="Time" data-i18n-attr="aria-label:bk.timeLabel"></div>
+                <p class="field__error" data-slot-err hidden data-i18n="err.slot">Pick a free time for your visit.</p>
+              </fieldset>
+              <div class="fs fs--row">
+                <div class="field"><label for="bk-reason" data-i18n="f.reason">Reason for the visit</label>
+                  <select id="bk-reason" name="reason" required aria-describedby="bk-reason-err">
+                    <option value="" data-i18n="opt.choose">Choose a reason</option>
+                    <option value="checkup" data-i18n="reason.checkup">General check-up</option>
+                    <option value="flu" data-i18n="reason.flu">Fever, cold or flu</option>
+                    <option value="injury" data-i18n="reason.injury">Injury or sprain</option>
+                    <option value="stomach" data-i18n="reason.stomach">Stomach problem</option>
+                    <option value="skin" data-i18n="reason.skin">Skin problem</option>
+                    <option value="mental" data-i18n="reason.mental">Stress or mental health</option>
+                    <option value="certificate" data-i18n="reason.certificate">Medical certificate</option>
+                    <option value="other" data-i18n="reason.other">Something else</option>
+                  </select>
+                  <p class="field__error" id="bk-reason-err" hidden data-i18n="err.reason">Choose the reason for your visit.</p></div>
+                <div class="field"><label for="bk-note" data-i18n="f.note">Note for the nurse (optional)</label>
+                  <input id="bk-note" name="note" type="text" autocomplete="off" maxlength="160"></div>
+              </div>
+              <div class="book-foot">
+                <p class="book-summary" data-book-summary aria-live="polite" data-i18n="bk.none">No time picked yet.</p>
+                <button class="btn btn--primary" type="submit" data-i18n="bk.submit">Book this slot</button>
+              </div>
+            </form>
+            <div class="box">
+              <h2 class="box__h" data-i18n="bk.mineH">My appointments</h2>
+              <div class="table-wrap" data-my-appts></div>
+            </div>
+          </section>
+
+          <!-- Module C: medical assistance -->
+          <section class="panel-view" data-panel="help" aria-labelledby="hp-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="hp-h" data-i18n="hp.h1">Request medical help on campus</h1>
+              <p class="muted" data-i18n="hp.lead">A nurse sees your request at once. Urgent ones go to the top of the queue.</p>
+            </div>
+            <p class="emergency" data-i18n-html="hp.emergency">If someone is not breathing, will not wake up or is bleeding heavily, call <a href="tel:1669">1669</a> now, then send this request.</p>
+            <div class="help-grid">
+              <form class="box app-form" data-form="help" novalidate>
+                <div class="field"><label for="hp-problem" data-i18n="f.problem">What happened</label>
+                  <textarea id="hp-problem" name="problem" rows="3" required aria-describedby="hp-problem-err"></textarea>
+                  <p class="field__error" id="hp-problem-err" hidden data-i18n="err.problem">Say what happened in a few words, at least 10 characters.</p></div>
+                <fieldset class="fs">
+                  <legend class="fs__label" data-i18n="f.urgency">How urgent is it</legend>
+                  <div class="urgency" role="radiogroup">
+                    <label class="urg urg--low"><input type="radio" name="urgency" value="low" required><span class="urg__name" data-i18n="urg.low">Low</span><span class="urg__line" data-i18n="urg.lowLine">A small cut, a mild headache</span></label>
+                    <label class="urg urg--moderate"><input type="radio" name="urgency" value="moderate"><span class="urg__name" data-i18n="urg.moderate">Moderate</span><span class="urg__line" data-i18n="urg.moderateLine">A sprain, vomiting, a high fever</span></label>
+                    <label class="urg urg--urgent"><input type="radio" name="urgency" value="urgent"><span class="urg__name" data-i18n="urg.urgent">Urgent</span><span class="urg__line" data-i18n="urg.urgentLine">Fainting, chest pain, hard to breathe</span></label>
+                  </div>
+                  <p class="field__error" data-urg-err hidden data-i18n="err.urgency">Choose how urgent it is.</p>
+                </fieldset>
+                <div class="fs fs--row">
+                  <div class="field"><label for="hp-loc" data-i18n="f.location">Campus location</label>
+                    <select id="hp-loc" name="location" required aria-describedby="hp-loc-err">
+                      <option value="" data-i18n="opt.chooseLoc">Choose a building</option>
+                      <option value="Building 2">Building 2</option>
+                      <option value="Building C">Building C</option>
+                      <option value="Building D">Building D</option>
+                      <option value="Inter-Lounge">Inter-Lounge</option>
+                      <option value="Kasem Nakara 12th Floor">Kasem Nakara 12th Floor</option>
+                      <option value="Other" data-i18n="loc.other">Somewhere else on campus</option>
+                    </select>
+                    <p class="field__error" id="hp-loc-err" hidden data-i18n="err.location">Choose the building you are in.</p></div>
+                  <div class="field"><label for="hp-detail" data-i18n="f.detail">Room or landmark</label>
+                    <input id="hp-detail" name="detail" type="text" autocomplete="off" maxlength="80"></div>
+                </div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit" data-i18n="hp.submit">Send help request</button></div>
+              </form>
+              <div class="box">
+                <h2 class="box__h" data-i18n="hp.trackH">My requests</h2>
+                <div data-my-requests></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Module D: symptom guidance -->
+          <section class="panel-view" data-panel="symptoms" aria-labelledby="sy-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="sy-h" data-i18n="sy.h1">Symptom check</h1>
+              <p class="muted" data-i18n="sy.lead">Answer three questions for general information, next steps and the warning signs to watch.</p>
+            </div>
+            <p class="disclaimer" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 13.5v.5"/></svg><span data-i18n="sy.disclaimer">General health information only — does not diagnose diseases or replace professional medical advice.</span></p>
+            <div class="sym-grid">
+              <form class="box app-form" data-form="symptoms" novalidate>
+                <fieldset class="fs">
+                  <legend class="fs__label" data-i18n="sy.q1">1. What is bothering you most?</legend>
+                  <div class="choice choice--4">
+                    <label class="opt"><input type="radio" name="symptom" value="headache"><span data-i18n="sym.headache">Headache</span></label>
+                    <label class="opt"><input type="radio" name="symptom" value="fever"><span data-i18n="sym.fever">Fever</span></label>
+                    <label class="opt"><input type="radio" name="symptom" value="cough"><span data-i18n="sym.cough">Cough</span></label>
+                    <label class="opt"><input type="radio" name="symptom" value="stomach"><span data-i18n="sym.stomach">Stomachache</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="fs">
+                  <legend class="fs__label" data-i18n="sy.q2">2. How long has it lasted?</legend>
+                  <div class="choice choice--3">
+                    <label class="opt"><input type="radio" name="duration" value="short"><span data-i18n="dur.short">Less than a day</span></label>
+                    <label class="opt"><input type="radio" name="duration" value="mid"><span data-i18n="dur.mid">1 to 3 days</span></label>
+                    <label class="opt"><input type="radio" name="duration" value="long"><span data-i18n="dur.long">More than 3 days</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="fs">
+                  <legend class="fs__label" data-i18n="sy.q3">3. How bad is it?</legend>
+                  <div class="choice choice--3">
+                    <label class="opt"><input type="radio" name="severity" value="mild"><span data-i18n="sev.mild">Mild, I can study</span></label>
+                    <label class="opt"><input type="radio" name="severity" value="moderate"><span data-i18n="sev.moderate">Moderate, hard to focus</span></label>
+                    <label class="opt"><input type="radio" name="severity" value="severe"><span data-i18n="sev.severe">Severe, I can't carry on</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="fs" data-flags-wrap hidden>
+                  <legend class="fs__label" data-i18n="sy.q4">4. Tick anything that is also true</legend>
+                  <div class="flags" data-flags></div>
+                </fieldset>
+              </form>
+              <div class="box sym-result" data-sym-result aria-live="polite">
+                <p class="muted" data-i18n="sy.empty">Pick a symptom to see general information and next steps.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Module A: profile -->
+          <section class="panel-view" data-panel="profile" aria-labelledby="pf-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="pf-h" data-i18n="pf.h1">My health profile</h1>
+              <p class="muted" data-i18n="pf.lead">The duty nurse sees this before treating you. Keep allergies up to date.</p>
+            </div>
+            <form class="box app-form profile-form" data-form="profile" novalidate>
+              <div class="field"><label for="pf-name" data-i18n="f.name">Full name</label><input id="pf-name" name="name" type="text" autocomplete="name" required aria-describedby="pf-name-err"><p class="field__error" id="pf-name-err" hidden data-i18n="err.name">Write your full name.</p></div>
+              <div class="field"><label for="pf-id" data-i18n="f.studentId">Student ID</label><input id="pf-id" name="id" type="text" readonly aria-readonly="true"></div>
+              <div class="field"><label for="pf-faculty" data-i18n="f.faculty">Faculty</label><input id="pf-faculty" name="faculty" type="text" autocomplete="organization-title"></div>
+              <div class="field"><label for="pf-phone" data-i18n="f.phone">My phone</label><input id="pf-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="pf-ec" data-i18n="f.emergency">Emergency contact (name and relation)</label><input id="pf-ec" name="emergencyName" type="text" autocomplete="off"></div>
+              <div class="field"><label for="pf-ecp" data-i18n="f.emergencyPhone">Emergency contact phone</label><input id="pf-ecp" name="emergencyPhone" type="tel" autocomplete="off"></div>
+              <div class="field"><label for="pf-blood" data-i18n="f.blood">Blood type</label>
+                <select id="pf-blood" name="blood"><option value="" data-i18n="opt.unknown">Not known</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+              <div class="field"><label for="pf-allergy" data-i18n="f.allergies">Allergies</label><input id="pf-allergy" name="allergies" type="text" autocomplete="off"></div>
+              <div class="field field--full"><label for="pf-notes" data-i18n="f.conditions">Conditions or regular medicine</label><input id="pf-notes" name="conditions" type="text" autocomplete="off"></div>
+              <div class="btn-row field--full"><button class="btn btn--primary" type="submit" data-i18n="pf.save">Save my profile</button></div>
+            </form>
+            <div class="box">
+              <h2 class="box__h" data-i18n="pf.historyH">Appointment history</h2>
+              <div class="table-wrap" data-history></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module G: the Medical Staff Dashboard -->
+    <div class="app-view" data-view="staff" hidden>
+      <div class="shell shell--staff">
+        <aside class="shell__side">
+          <div class="who"><span class="who__avatar who__avatar--staff" aria-hidden="true">RN</span><span class="who__text"><b data-i18n="staff.who">Duty nurse</b><span class="muted" data-i18n="staff.where">KBU Clinic, Romklao</span></span></div>
+          <nav class="side-tabs" aria-label="Staff tools" data-i18n-attr="aria-label:staff.tools">
+            <a class="side-tab" href="index.html?view=staff&amp;tab=queues" data-route="staff" data-tab="queues"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8"/></svg><span data-i18n="tab.queues">Queues</span><span class="side-tab__count" data-count-active></span></a>
+            <a class="side-tab" href="index.html?view=staff&amp;tab=clinic" data-route="staff" data-tab="clinic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V8l7-4.5L17 8v9z"/><path d="M10 9v5M7.5 11.5h5"/></svg><span data-i18n="tab.clinic">Manage clinic info</span></a>
+            <a class="side-tab" href="index.html?view=staff&amp;tab=messages" data-route="staff" data-tab="messages"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span data-i18n="tab.messages">Messages</span><span class="side-tab__count" data-count-msg></span></a>
+          </nav>
+          <button class="side-out" type="button" data-reset-demo data-i18n="staff.reset">Reset demo data</button>
+        </aside>
+        <div class="shell__main">
+          <section class="panel-view" data-panel="queues" aria-labelledby="sq-h">
+            <div class="view-head view-head--row">
+              <div><h1 class="app-h1" id="sq-h" data-i18n="staff.h1">Medical Staff Dashboard</h1><p class="muted" data-staff-date>Thursday 10 December</p></div>
+            </div>
+            <div class="kpis" data-kpis></div>
+            <div class="box">
+              <div class="box__headrow"><h2 class="box__h" data-i18n="staff.reqH">Help requests, most urgent first</h2>
+                <div class="filter" role="group" aria-label="Show" data-i18n-attr="aria-label:staff.show">
+                  <button type="button" class="filter__btn" data-req-filter="active" aria-pressed="true" data-i18n="filter.active">Active</button>
+                  <button type="button" class="filter__btn" data-req-filter="resolved" aria-pressed="false" data-i18n="filter.resolved">Resolved</button>
+                  <button type="button" class="filter__btn" data-req-filter="all" aria-pressed="false" data-i18n="filter.all">All</button>
+                </div></div>
+              <div class="table-wrap" data-req-queue></div>
+            </div>
+            <div class="box">
+              <div class="box__headrow"><h2 class="box__h" data-i18n="staff.apptH">Appointment requests</h2>
+                <div class="filter" role="group" aria-label="Show" data-i18n-attr="aria-label:staff.show">
+                  <button type="button" class="filter__btn" data-appt-filter="pending" aria-pressed="true" data-i18n="filter.pending">Pending</button>
+                  <button type="button" class="filter__btn" data-appt-filter="upcoming" aria-pressed="false" data-i18n="filter.upcoming">Upcoming</button>
+                  <button type="button" class="filter__btn" data-appt-filter="all" aria-pressed="false" data-i18n="filter.all">All</button>
+                </div></div>
+              <div class="table-wrap" data-appt-queue></div>
+            </div>
+          </section>
+
+          <section class="panel-view" data-panel="clinic" aria-labelledby="sc-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="sc-h" data-i18n="sc.h1">Manage clinic info</h1>
+              <p class="muted" data-i18n="sc.lead">Changes show on the public page and in the Student view as soon as you save.</p>
+            </div>
+            <form class="box app-form clinic-form" data-form="clinic" novalidate>
+              <fieldset class="fs field--full">
+                <legend class="fs__label" data-i18n="sc.status">Clinic status now</legend>
+                <div class="choice choice--2">
+                  <label class="opt opt--open"><input type="radio" name="status" value="open"><span data-i18n="status.open">Open</span></label>
+                  <label class="opt opt--closed"><input type="radio" name="status" value="closed"><span data-i18n="status.closed">Closed</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label for="sc-wk" data-i18n="day.weekdays">Monday to Friday</label><input id="sc-wk" name="weekday" type="text" autocomplete="off"></div>
+              <div class="field"><label for="sc-sat" data-i18n="day.sat">Saturday</label><input id="sc-sat" name="saturday" type="text" autocomplete="off"></div>
+              <div class="field"><label for="sc-sun" data-i18n="day.sun">Sunday</label><input id="sc-sun" name="sunday" type="text" autocomplete="off"></div>
+              <div class="field"><label for="sc-phone" data-i18n="f.clinicPhone">Clinic phone</label><input id="sc-phone" name="phone" type="tel" autocomplete="off"></div>
+              <div class="field field--full"><label for="sc-email" data-i18n="f.clinicEmail">Clinic email</label><input id="sc-email" name="email" type="email" autocomplete="off" aria-describedby="sc-email-err"><p class="field__error" id="sc-email-err" hidden data-i18n="err.email">Write an email address with an @, like name@kbu.ac.th.</p></div>
+              <div class="field field--full"><label for="sc-ann" data-i18n="f.announcement">Campus announcement</label><textarea id="sc-ann" name="announcement" rows="3" maxlength="220"></textarea></div>
+              <div class="btn-row field--full"><button class="btn btn--primary" type="submit" data-i18n="sc.save">Save clinic info</button><a class="link" href="index.html#care" data-route="home" data-anchor="care" data-i18n="sc.view">See it on the public page</a></div>
+            </form>
+          </section>
+
+          <section class="panel-view" data-panel="messages" aria-labelledby="sm-h" hidden>
+            <div class="view-head">
+              <h1 class="app-h1" id="sm-h" data-i18n="sm.h1">Messages from the contact form</h1>
+              <p class="muted" data-i18n="sm.lead">Questions and feedback sent to Prototype Squad from the public page.</p>
+            </div>
+            <div class="box" data-messages></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-strip">
+    <div class="wrap app-strip__in">
+      <span class="squad-pill"><img src="assets/logo-96.jpg" width="96" height="96" alt="" decoding="async"><span data-i18n="squad.by">Developed by Prototype Squad</span></span>
+      <span class="app-strip__tag" data-i18n="squad.tag">MediCare Campus · Your health, our priority.</span>
+      <span class="app-strip__contact"><a href="mailto:mondontest@gmail.com">mondontest@gmail.com</a> · <a href="tel:+66945596202">094-559-6202</a></span>
+    </div>
+  </div>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h" data-i18n="close.h2">Book a weekday slot at the KBU Clinic</h2>
+        <p class="t-small muted" data-i18n="close.line">30-minute slots from 8:30, approved by the duty nurse.</p>
+      </div>
+      <a class="btn btn--primary btn--close" href="index.html?view=student&amp;tab=book" data-route="student" data-tab="book"><span data-i18n="cta.book">Book a clinic visit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html" data-route="home">MediCare Campus</a>
+          <p class="footer__lede" data-i18n="footer.lede">Your health, our priority.</p>
+        </div>
+        <div class="span-2 footer__col"><h3 data-i18n="footer.students">Students</h3><ul>
+          <li><a href="index.html?view=student" data-route="student" data-i18n="nav.student">Student view</a></li>
+          <li><a href="index.html?view=student&amp;tab=help" data-route="student" data-tab="help" data-i18n="tab.help">Request help</a></li>
+          <li><a href="index.html?view=student&amp;tab=symptoms" data-route="student" data-tab="symptoms" data-i18n="tab.symptoms">Symptom check</a></li>
+          <li><a href="index.html?view=student&amp;tab=profile" data-route="student" data-tab="profile" data-i18n="footer.profile">Health profile</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="footer.clinic">Clinic</h3><ul>
+          <li><a href="#care" data-i18n="care.hours">Opening hours</a></li>
+          <li><a href="#hospitals" data-i18n="footer.hospitals">Nearby hospitals</a></li>
+          <li><a href="#guide" data-i18n="footer.guide">Health guide</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="footer.staff">Staff</h3><ul>
+          <li><a href="index.html?view=staff" data-route="staff" data-i18n="nav.staff">Staff dashboard</a></li>
+          <li><a href="index.html?view=staff&amp;tab=clinic" data-route="staff" data-tab="clinic" data-i18n="footer.editor">Clinic info editor</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="footer.team">Team</h3><ul>
+          <li><a href="#team">Prototype Squad</a></li>
+          <li><a href="mailto:mondontest@gmail.com" data-i18n="footer.email">Email the team</a></li>
+          <li><a href="tel:+66945596202">094-559-6202</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 MediCare Campus</span>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <span class="squad-pill"><img src="assets/logo-96.jpg" width="96" height="96" alt="" loading="lazy" decoding="async"><span data-i18n="squad.by">Developed by Prototype Squad</span></span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

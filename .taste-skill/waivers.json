@@ -1,0 +1,5 @@
+[
+  { "check": "phone-number", "target": "div.stack-2.team-contact > p:nth-of-type(2) \"094-559-6202\"", "reason": "The brief and the team's CLAUDE.md give this real team phone (+66 94-559-6202 / 094-559-6202) and require it printed exactly." },
+  { "check": "phone-number", "target": "div.stack-2.team-contact > p:nth-of-type(2) > a.text-link \"tel:+66945596202\"", "reason": "The brief's own team phone, given in CLAUDE.md; judges must be able to call Prototype Squad from the page." },
+  { "check": "hero-lines", "target": "section.hero h1", "reason": "The h1 is final at 38 characters and sets in 2 lines at 1440; the check's 43-character fill is not this page's headline." }
+]

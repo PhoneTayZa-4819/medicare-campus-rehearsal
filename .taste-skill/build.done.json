@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "student health clinic booking and medical help",
+ "primary": "Book a clinic visit",
+ "rounds": 3,
+ "start": "2026-12-10T11:09:23.054Z",
+ "by": "gate.mjs --start"
+}

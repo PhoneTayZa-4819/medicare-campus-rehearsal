@@ -1,0 +1,16 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "newsreader",
+  "schibsted",
+  "figtree"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-12-10T11:10:37.434Z",
+   "seed": "2b773bea"
+  }
+ ]
+}

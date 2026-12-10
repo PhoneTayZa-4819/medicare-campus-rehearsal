@@ -1,0 +1,7 @@
+# headless Chrome profiles and screenshots from the design checks
+.taste-skill/chrome-*/
+.taste-skill/gate/
+shots/
+# local editor/launcher settings
+.claude/
+node_modules/
